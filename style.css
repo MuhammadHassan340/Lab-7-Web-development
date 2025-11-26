@@ -1,0 +1,205 @@
+/* Importing Inter font for modern look (Used in most of your original content) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+/* Color Variables - Adjusted for a clean, professional, Bootstrap-friendly look */
+:root {
+    --primary-color: #007bff; /* Bootstrap Blue */
+    --secondary-color: #343a40; /* Bootstrap Dark Gray (Header/Footer) */
+    --background-color: #f8f9fa; /* Light Gray Background */
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    --accent-color-green: #10b981; 
+    --accent-color-red: #ef4444; 
+}
+
+/* Base and Layout */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Ensures footer is at the bottom */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    /* Using Bootstrap classes for background and color: bg-secondary text-white */
+    box-shadow: var(--shadow);
+}
+
+/* Content Card Styling (Applies to article, section, aside on all pages) */
+article,
+aside,
+.education-card,
+.hobby-card,
+.skill-card,
+.about-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-left: 5px solid var(--primary-color);
+    margin: 15px 0; /* Add margin for spacing */
+}
+
+article:hover, aside:hover, .hobby-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 1.75rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Footer Styling */
+footer {
+    /* Using Bootstrap classes for background and color: bg-dark text-white */
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+
+/* --- LAB 7: CORE RESPONSIVE RULES --- */
+
+/* 1. FLEXBOX LAYOUT (for personalwebpage.html main section: About Me + Quick Info) */
+.main-flex-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on small screens */
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.main-flex-container article,
+.main-flex-container aside {
+    /* Flex-basis for desktop: Article takes more space than Aside */
+    flex: 3; 
+    min-width: 300px; /* Minimum size before stacking */
+}
+
+.main-flex-container aside {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* 2. MEDIA QUERY (To stack the Flexbox container on Mobile/Tablet) */
+@media (max-width: 768px) {
+    .main-flex-container {
+        /* When screen is small, let the items take up 100% width and stack */
+        flex-direction: column; 
+    }
+    .main-flex-container article,
+    .main-flex-container aside {
+        width: 100%;
+        flex: none; 
+        margin: 10px 0;
+    }
+}
+
+/* Additional Flexbox/Grid on other lists (like Hobbies/Skills on home page) */
+.flex-list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding-left: 0;
+    gap: 10px;
+}
+.flex-list li {
+    background-color: #eef2ff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    flex-grow: 1;
+    text-align: center;
+}
+/* Media Query for list stacking on tiny screens */
+@media (max-width: 480px) {
+    .flex-list {
+        flex-direction: column;
+    }
+    .flex-list li {
+        text-align: left;
+    }
+}
+
+
+/* 3. RESPONSIVE GRID LAYOUTS (for Hobbies, Skills, Education pages - also Media Queries) */
+
+/* Hobbies Page Grid */
+.hobby-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile: 1 column */
+    gap: 20px;
+}
+@media (min-width: 768px) {
+    .hobby-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablet/Desktop: 2 columns */
+    }
+}
+
+/* Skills Page Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile: 1 column */
+    gap: 20px;
+}
+@media (min-width: 768px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablet: 2 columns */
+    }
+}
+@media (min-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: repeat(4, 1fr); /* Desktop: 4 columns */
+    }
+}
+
+/* Education Page Grid */
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile: 1 column */
+    gap: 25px;
+}
+@media (min-width: 768px) {
+    .education-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablet/Desktop: 2 columns */
+    }
+}
+
+/* Specific Card Overrides */
+.skill-card.soft-skills {
+    border-left-color: var(--accent-color-green);
+}
+.skill-card.soft-skills h2 {
+    color: var(--accent-color-green);
+}
+
+.education-meta {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #e5e7eb;
+    padding-bottom: 10px;
+}
+
+/* Gallery/Image styles (Home page) */
+.gallery img {
+    height: 200px;
+    object-fit: cover;
+}
